@@ -186,7 +186,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"MidJump",
-"speed": 7.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -218,7 +218,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"StartJump",
-"speed": 7.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -268,8 +268,10 @@ script = ExtResource("1_38rej")
 texture_filter = 1
 position = Vector2(0.6666667, -2)
 sprite_frames = SubResource("SpriteFrames_mdvb1")
-animation = &"IdleAnimation"
+animation = &"StartJump"
 autoplay = "IdleAnimation"
+frame = 4
+frame_progress = 0.62665665
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1276209719]
 position = Vector2(-1, 11)
