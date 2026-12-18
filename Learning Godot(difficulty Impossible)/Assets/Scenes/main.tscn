@@ -1,23 +1,7 @@
 [gd_scene format=3 uid="uid://cpto6jo2r6l0w"]
 
-[ext_resource type="PackedScene" uid="uid://davn20box83kk" path="res://Assets/Scenes/player.tscn" id="1_l26l0"]
-[ext_resource type="Texture2D" uid="uid://5fa6insib6ym" path="res://Assets/Sprites/GroundSprites/choicebox.png" id="2_qplxx"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qplxx"]
-size = Vector2(850, 209)
+[ext_resource type="PackedScene" uid="uid://d0y82gvug0ia3" path="res://Assets/Scenes/Rooms/room_1.tscn" id="1_l26l0"]
 
 [node name="Main" type="Node2D" unique_id=1431019944]
 
-[node name="Player" parent="." unique_id=418420863 instance=ExtResource("1_l26l0")]
-position = Vector2(606, 224)
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=712244417]
-position = Vector2(585, 492)
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1724264007]
-texture = ExtResource("2_qplxx")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=808492424]
-position = Vector2(4, 3.5)
-shape = SubResource("RectangleShape2D_qplxx")
+[node name="Room1" parent="." unique_id=1304907051 instance=ExtResource("1_l26l0")]
