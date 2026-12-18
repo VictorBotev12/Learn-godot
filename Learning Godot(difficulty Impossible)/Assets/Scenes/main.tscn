@@ -5,3 +5,4 @@
 [node name="Main" type="Node2D" unique_id=1431019944]
 
 [node name="Room1" parent="." unique_id=1304907051 instance=ExtResource("1_l26l0")]
+position = Vector2(-125, 298)
