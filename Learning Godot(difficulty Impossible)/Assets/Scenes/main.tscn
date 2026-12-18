@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cpto6jo2r6l0w"]
 
 [ext_resource type="PackedScene" uid="uid://d0y82gvug0ia3" path="res://Assets/Scenes/Rooms/room_1.tscn" id="1_l26l0"]
+[ext_resource type="Script" uid="uid://cmb4f7nd6mrr7" path="res://Assets/Scripts/main.gd" id="1_qplxx"]
 
 [node name="Main" type="Node2D" unique_id=1431019944]
+script = ExtResource("1_qplxx")
 
-[node name="Room1" parent="." unique_id=1304907051 instance=ExtResource("1_l26l0")]
-position = Vector2(-125, 298)
+[node name="LevelRoot" parent="." unique_id=1304907051 instance=ExtResource("1_l26l0")]
+position = Vector2(-125, 267)
