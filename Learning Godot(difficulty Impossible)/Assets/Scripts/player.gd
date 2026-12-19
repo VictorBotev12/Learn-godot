@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Player
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-
+@onready var attacking_hitbox: CollisionShape2D = $AnimatedSprite2D/HitboxAttacking/Hitbox
 signal healthChanged
 
 const SPEED = 500.0
@@ -25,13 +25,27 @@ func take_damage() -> void:
 func die() -> void:
 	can_move = false
 
+func _on_frame_change() -> void:
+	if animated_sprite_2d.animation == "Attack":
+		if animated_sprite_2d.frame == 2 or animated_sprite_2d.frame == 3 or animated_sprite_2d.frame == 3:
+			attacking_hitbox.set_deffered("disabled", true)
+		else:
+			attacking_hitbox.set_deffered("disabled", false)
+		if animated_sprite_2d.frame == 6:
+			animated_sprite_2d.animation = "Idle"
+	else:
+		attacking_hitbox.set_deffered("disabled", false)
+
 func _physics_process(delta: float) -> void:
 	#Change the animations
-	if (velocity.x<0 or velocity.x>0) and is_on_floor():
+	if (velocity.x<0 or velocity.x>0) and is_on_floor() and not animated_sprite_2d.animation == "Attack":
 		animated_sprite_2d.animation = "WalkAnimation"
 	else:
-		if (not (velocity.x<0 or velocity.x>0)) and is_on_floor():
+		if (not (velocity.x<0 or velocity.x>0)) and is_on_floor() and not animated_sprite_2d.animation == "Attack":
 			animated_sprite_2d.animation = "IdleAnimation"
+	if Input.is_action_just_pressed("attack") and is_on_floor():
+			animated_sprite_2d.animation = "Attack"
+			
 	
 	# Add the gravity.
 	if not is_on_floor():
@@ -58,3 +72,9 @@ func _physics_process(delta: float) -> void:
 		elif direction == -1: 
 			animated_sprite_2d.flip_h = true
 		move_and_slide()
+
+
+func _on_hitbox_attacking_area_entered(area: Area2D) -> void:
+	
+	if area.name == "Mushroom":
+		area.take_damage()

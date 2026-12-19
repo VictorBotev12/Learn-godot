@@ -5,6 +5,14 @@ const SPEED = 300.0
 var direction = 1
 var health = 3
 
+func take_damage() -> void:
+	health -= 1
+	if health <= 0:
+		die()
+
+func die() -> void:
+	queue_free()
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():

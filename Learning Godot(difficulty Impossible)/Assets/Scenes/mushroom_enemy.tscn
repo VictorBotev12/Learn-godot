@@ -80,7 +80,7 @@ sprite_frames = SubResource("SpriteFrames_abncv")
 animation = &"Run"
 autoplay = "Run"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2033896135]
+[node name="Hurtbox" type="CollisionShape2D" parent="." unique_id=2033896135]
 position = Vector2(-0.8333334, 14.333334)
 scale = Vector2(0.33333334, 0.33333334)
 shape = SubResource("RectangleShape2D_tv7xb")
