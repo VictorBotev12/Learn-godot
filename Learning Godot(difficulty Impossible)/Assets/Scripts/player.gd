@@ -8,6 +8,19 @@ var can_move = true
 var health = 5
 var can_be_damaged = true
 
+func take_damage() -> void:
+	if not can_be_damaged:
+		return
+	else:
+		health -= 1
+		can_be_damaged = false
+		if health <= 0:
+			die()
+		await get_tree().create_timer(2).timeout
+		can_be_damaged = true
+
+func die() -> void:
+	can_move = false
 
 func _physics_process(delta: float) -> void:
 	#Change the animations

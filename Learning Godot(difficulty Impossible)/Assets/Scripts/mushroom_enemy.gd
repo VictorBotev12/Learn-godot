@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 var direction = 1
+var health = 3
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -21,3 +22,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if is_on_wall():
 		direction *= -1
+	for i in get_slide_collision_count():
+		var collider = get_slide_collision(i).get_collider()
+		if collider.name == "Player":
+			collider.take_damage()
