@@ -1,6 +1,8 @@
 extends CharacterBody2D
+class_name Player
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
+signal healthChanged
 
 const SPEED = 500.0
 const JUMP_VELOCITY = -1000
@@ -14,6 +16,7 @@ func take_damage() -> void:
 	else:
 		health -= 1
 		can_be_damaged = false
+		healthChanged.emit()
 		if health <= 0:
 			die()
 		await get_tree().create_timer(2).timeout

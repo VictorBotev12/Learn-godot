@@ -260,7 +260,7 @@ animations = [{
 radius = 7.3333335
 height = 30.666668
 
-[node name="Player" type="CharacterBody2D" unique_id=418420863]
+[node name="Player" type="CharacterBody2D" unique_id=418420863 groups=["Player"]]
 scale = Vector2(3, 3)
 script = ExtResource("1_38rej")
 
