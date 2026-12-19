@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://b7aq8ifrwbm38"]
+
+[ext_resource type="Script" uid="uid://cnivj444q1aqs" path="res://Assets/Scripts/mushroom_enemy.gd" id="1_tu7ih"]
+[ext_resource type="Texture2D" uid="uid://dh8rfdedemwtg" path="res://Assets/Sprites/EnemySprites/Mushroom with VFX/Mushroom-Run.png" id="1_tv7xb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tu7ih"]
+atlas = ExtResource("1_tv7xb")
+region = Rect2(0, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcwji"]
+atlas = ExtResource("1_tv7xb")
+region = Rect2(80, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxiuh"]
+atlas = ExtResource("1_tv7xb")
+region = Rect2(160, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2mymq"]
+atlas = ExtResource("1_tv7xb")
+region = Rect2(240, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwt1t"]
+atlas = ExtResource("1_tv7xb")
+region = Rect2(320, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibp6i"]
+atlas = ExtResource("1_tv7xb")
+region = Rect2(400, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5c86y"]
+atlas = ExtResource("1_tv7xb")
+region = Rect2(480, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71y60"]
+atlas = ExtResource("1_tv7xb")
+region = Rect2(560, 0, 80, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_abncv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tu7ih")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vcwji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rxiuh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2mymq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwt1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibp6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5c86y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71y60")
+}],
+"loop": 1,
+"name": &"Run",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tv7xb"]
+size = Vector2(59, 106)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=557320129]
+scale = Vector2(3, 3)
+script = ExtResource("1_tu7ih")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1738474979]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_abncv")
+animation = &"Run"
+autoplay = "Run"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2033896135]
+position = Vector2(-0.8333334, 14.333334)
+scale = Vector2(0.33333334, 0.33333334)
+shape = SubResource("RectangleShape2D_tv7xb")

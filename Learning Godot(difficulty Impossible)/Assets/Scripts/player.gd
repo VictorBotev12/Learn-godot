@@ -5,6 +5,8 @@ extends CharacterBody2D
 const SPEED = 500.0
 const JUMP_VELOCITY = -1000
 var can_move = true
+var health = 5
+var can_be_damaged = true
 
 
 func _physics_process(delta: float) -> void:
