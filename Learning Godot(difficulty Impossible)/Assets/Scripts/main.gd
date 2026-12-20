@@ -2,6 +2,7 @@ extends Node2D
 
 var level:int = 1
 var current_level_root: Node = null
+var no_level_path = "res://Assets/Scenes/Rooms/end_credit.tscn"
 
 func _ready() -> void:
 	current_level_root = get_node("LevelRoot")
@@ -12,6 +13,12 @@ func _load_level(current_level: int) -> void:
 		remove_child(current_level_root)
 		current_level_root.queue_free()
 	var level_path = "res://Assets/Scenes/Rooms/room_%s.tscn" %current_level
+	if not ResourceLoader.exists(level_path):
+		current_level_root = load(no_level_path).instantiate()
+		add_child(current_level_root)
+		current_level_root.name = "LevelRoot"
+		_setup_level(current_level_root)
+		return
 	current_level_root = load(level_path).instantiate()
 	add_child(current_level_root)
 	current_level_root.name = "LevelRoot"
