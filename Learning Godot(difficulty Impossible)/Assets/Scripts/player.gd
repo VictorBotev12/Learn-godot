@@ -11,6 +11,7 @@ var can_move = true
 var health = 5
 var can_be_damaged = true
 var is_attacking = false
+var enemies_killed = 0
 
 
 func take_damage() -> void:

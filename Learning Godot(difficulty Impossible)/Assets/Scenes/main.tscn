@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://d0y82gvug0ia3" path="res://Assets/Scenes/Rooms/room_1.tscn" id="1_l26l0"]
 [ext_resource type="Script" uid="uid://cmb4f7nd6mrr7" path="res://Assets/Scripts/main.gd" id="1_qplxx"]
 [ext_resource type="Script" uid="uid://cuoxqaxe55xwy" path="res://Assets/Scripts/health_bar.gd" id="3_elf4b"]
+[ext_resource type="Script" uid="uid://dpfss3gomshk6" path="res://Assets/Scenes/kill_count.gd" id="4_guoxd"]
 
 [node name="Main" type="Node2D" unique_id=1431019944]
 script = ExtResource("1_qplxx")
@@ -20,5 +21,11 @@ theme_override_colors/font_outline_color = Color(0.8745098, 0, 0, 1)
 step = 1.0
 value = 100.0
 script = ExtResource("3_elf4b")
+
+[node name="KillCount" type="Label" parent="CanvasLayer" unique_id=1438302942]
+offset_right = 555.0
+offset_bottom = 96.0
+horizontal_alignment = 2
+script = ExtResource("4_guoxd")
 
 [editable path="LevelRoot"]

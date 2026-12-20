@@ -9,6 +9,7 @@ func take_damage() -> void:
 	health -= 1
 	print(health)
 	if health <= 0:
+		Global.kill_happened()
 		die()
 
 func die() -> void:
