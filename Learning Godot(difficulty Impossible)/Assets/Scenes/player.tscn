@@ -179,7 +179,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"Attack",
-"speed": 7.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -335,4 +335,5 @@ shape = SubResource("CapsuleShape2D_elf4b")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=688418235]
 
-[connection signal="area_entered" from="AnimatedSprite2D/HitboxAttacking" to="." method="_on_hitbox_attacking_area_entered"]
+[connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_frame_change"]
+[connection signal="body_entered" from="AnimatedSprite2D/HitboxAttacking" to="." method="_on_hitbox_attacking_body_entered"]

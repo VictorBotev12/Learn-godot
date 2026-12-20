@@ -1,7 +1,8 @@
 extends CharacterBody2D
 class_name Player
+@onready var attacking_hitbox_area: Area2D = $AnimatedSprite2D/HitboxAttacking
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var attacking_hitbox: CollisionShape2D = $AnimatedSprite2D/HitboxAttacking/Hitbox
+@onready var attacking_hitbox: CollisionShape2D = $AnimatedSprite2D/HitboxAttacking/Hitbox 
 signal healthChanged
 
 const SPEED = 500.0
@@ -34,6 +35,8 @@ func attack() -> void:
 	is_attacking = false
 
 func _on_frame_change() -> void:
+	if attacking_hitbox == null:
+		return
 	if is_attacking:
 		if animated_sprite_2d.frame == 2 or animated_sprite_2d.frame == 3 or animated_sprite_2d.frame == 4:
 			attacking_hitbox.set_deferred("disabled", false)
@@ -75,12 +78,13 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
 		if direction == 1:
 			animated_sprite_2d.flip_h = false
+			attacking_hitbox_area.scale.x = 1
 		elif direction == -1: 
 			animated_sprite_2d.flip_h = true
+			attacking_hitbox_area.scale.x = -1
 		move_and_slide()
 
 
-func _on_hitbox_attacking_area_entered(area: Area2D) -> void:
-	
-	if area.name == "Mushroom":
-		area.take_damage()
+func _on_hitbox_attacking_body_entered(body: Node2D) -> void:
+	if body.has_method("take_damage") and not body.name == "Player":
+		body.take_damage()
