@@ -3,6 +3,8 @@ class_name Player
 @onready var attacking_hitbox_area: Area2D = $AnimatedSprite2D/HitboxAttacking
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var attacking_hitbox: CollisionShape2D = $AnimatedSprite2D/HitboxAttacking/Hitbox 
+
+
 const SPEED = 500.0
 const JUMP_VELOCITY = -1000
 var can_move = true
@@ -29,6 +31,7 @@ func die() -> void:
 	animated_sprite_2d.play("Die")
 	await animated_sprite_2d.animation_finished
 	queue_free()
+	Global.player_died()
 
 func attack() -> void:
 	is_attacking = true

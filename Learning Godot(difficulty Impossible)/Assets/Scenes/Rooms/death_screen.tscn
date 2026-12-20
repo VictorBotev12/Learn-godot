@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://chn2bv3ecskvu"]
+
+[ext_resource type="Script" uid="uid://bniksjegqhord" path="res://Assets/Scripts/quit.gd" id="1_o1qju"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xsjsq"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.6542931, 0.92310363, 0.7031678, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="LevelRoot" type="Node2D" unique_id=1694068535]
+
+[node name="Label" type="Label" parent="." unique_id=765070145]
+offset_left = 455.0
+offset_top = 31.0
+offset_right = 843.0
+offset_bottom = 117.0
+text = "U R DED :p"
+resize_font_to_fit = true
+
+[node name="Label2" type="Label" parent="." unique_id=411572188]
+offset_left = 54.0
+offset_top = 247.0
+offset_right = 1235.0
+offset_bottom = 402.0
+text = "This game was sooo easy, how in the world did you die, I could never(I have multiple times
+ while just trying to go through all the rooms just to test while *trying* to avoid enemies)"
+resize_font_to_fit = true
+
+[node name="Label3" type="Label" parent="." unique_id=752295070]
+offset_left = 424.0
+offset_top = 429.0
+offset_right = 823.0
+offset_bottom = 477.0
+text = "couldn't be me....."
+horizontal_alignment = 1
+resize_font_to_fit = true
+
+[node name="Button" type="Button" parent="." unique_id=40192208]
+offset_left = 461.0
+offset_top = 592.0
+offset_right = 755.0
+offset_bottom = 679.0
+theme_override_colors/font_color = Color(0.0093103545, 0.0093103545, 0.0093103545, 1)
+theme_override_font_sizes/font_size = 37
+theme_override_styles/normal = SubResource("StyleBoxFlat_xsjsq")
+text = "Exit"
+script = ExtResource("1_o1qju")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
