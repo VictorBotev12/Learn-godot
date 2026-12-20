@@ -177,7 +177,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_r5ifs")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"Attack",
 "speed": 7.0
 }, {
@@ -320,6 +320,8 @@ position = Vector2(0.6666667, -2)
 sprite_frames = SubResource("SpriteFrames_mdvb1")
 animation = &"Attack"
 autoplay = "IdleAnimation"
+frame = 5
+frame_progress = 1.0
 
 [node name="HitboxAttacking" type="Area2D" parent="AnimatedSprite2D" unique_id=1051416151]
 

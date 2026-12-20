@@ -7,6 +7,7 @@ var health = 3
 
 func take_damage() -> void:
 	health -= 1
+	print(health)
 	if health <= 0:
 		die()
 

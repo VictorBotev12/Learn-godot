@@ -9,6 +9,8 @@ const JUMP_VELOCITY = -1000
 var can_move = true
 var health = 5
 var can_be_damaged = true
+var is_attacking = false
+
 
 func take_damage() -> void:
 	if not can_be_damaged:
@@ -25,41 +27,45 @@ func take_damage() -> void:
 func die() -> void:
 	can_move = false
 
+func attack() -> void:
+	is_attacking = true
+	animated_sprite_2d.play("Attack")
+	await animated_sprite_2d.animation_finished
+	is_attacking = false
+
 func _on_frame_change() -> void:
-	if animated_sprite_2d.animation == "Attack":
-		if animated_sprite_2d.frame == 2 or animated_sprite_2d.frame == 3 or animated_sprite_2d.frame == 3:
-			attacking_hitbox.set_deffered("disabled", true)
+	if is_attacking:
+		if animated_sprite_2d.frame == 2 or animated_sprite_2d.frame == 3 or animated_sprite_2d.frame == 4:
+			attacking_hitbox.set_deferred("disabled", false)
 		else:
-			attacking_hitbox.set_deffered("disabled", false)
-		if animated_sprite_2d.frame == 6:
-			animated_sprite_2d.animation = "Idle"
+			attacking_hitbox.set_deferred("disabled", true)
 	else:
-		attacking_hitbox.set_deffered("disabled", false)
+		attacking_hitbox.set_deferred("disabled", true)
 
 func _physics_process(delta: float) -> void:
 	#Change the animations
-	if (velocity.x<0 or velocity.x>0) and is_on_floor() and not animated_sprite_2d.animation == "Attack":
-		animated_sprite_2d.animation = "WalkAnimation"
+	if (velocity.x<0 or velocity.x>0) and is_on_floor() and not is_attacking:
+		animated_sprite_2d.play("WalkAnimation")
 	else:
-		if (not (velocity.x<0 or velocity.x>0)) and is_on_floor() and not animated_sprite_2d.animation == "Attack":
-			animated_sprite_2d.animation = "IdleAnimation"
+		if (not (velocity.x<0 or velocity.x>0)) and is_on_floor() and not is_attacking:
+			animated_sprite_2d.play("IdleAnimation")
 	if Input.is_action_just_pressed("attack") and is_on_floor():
-			animated_sprite_2d.animation = "Attack"
+			attack()
 			
 	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		if velocity.y>0:
-			animated_sprite_2d.animation = "StartJump"
+			animated_sprite_2d.play("StartJump")
 		else:
 			if not is_on_floor():
-				animated_sprite_2d.animation = "MidJump"
+				animated_sprite_2d.play("MidJump")
 			
 
 	# Handle jump.
 	if can_move:
-		if Input.is_action_just_pressed("jump") and is_on_floor():
+		if Input.is_action_just_pressed("jump") and is_on_floor() and not is_attacking:
 			velocity.y = JUMP_VELOCITY
 
 		var direction := Input.get_axis("left", "right")
