@@ -1826,8 +1826,8 @@ texture = ExtResource("1_0x8vm")
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_3qth1")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q6hye"]
-size = Vector2(3574, 1079)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rmed2"]
+size = Vector2(3518, 938.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gvg18"]
 size = Vector2(122, 192)
@@ -1891,8 +1891,8 @@ texture = ExtResource("6_aqt15")
 script = ExtResource("7_n2708")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CameraConfiner" unique_id=929039623]
-position = Vector2(804, 387.5)
-shape = SubResource("RectangleShape2D_q6hye")
+position = Vector2(839, 387.5)
+shape = SubResource("RectangleShape2D_rmed2")
 
 [node name="Exit" type="Area2D" parent="." unique_id=131364471]
 position = Vector2(2571, 539)
