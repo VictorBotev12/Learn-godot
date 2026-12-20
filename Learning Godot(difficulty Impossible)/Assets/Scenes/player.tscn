@@ -80,6 +80,18 @@ region = Rect2(168, 224, 56, 56)
 atlas = ExtResource("1_7dd06")
 region = Rect2(224, 224, 56, 56)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_tk7rj"]
+atlas = ExtResource("1_7dd06")
+region = Rect2(0, 560, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0qrj"]
+atlas = ExtResource("1_7dd06")
+region = Rect2(56, 560, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxlt4"]
+atlas = ExtResource("1_7dd06")
+region = Rect2(112, 560, 56, 56)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_yrbh7"]
 atlas = ExtResource("1_7dd06")
 region = Rect2(0, 168, 56, 56)
@@ -237,6 +249,20 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_tk7rj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0qrj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxlt4")
+}],
+"loop": 0,
+"name": &"Sheild",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_yrbh7")
 }, {
 "duration": 1.0,
@@ -318,10 +344,8 @@ script = ExtResource("1_38rej")
 texture_filter = 1
 position = Vector2(0.6666667, -2)
 sprite_frames = SubResource("SpriteFrames_mdvb1")
-animation = &"Attack"
+animation = &"Sheild"
 autoplay = "IdleAnimation"
-frame = 5
-frame_progress = 1.0
 
 [node name="HitboxAttacking" type="Area2D" parent="AnimatedSprite2D" unique_id=1051416151]
 

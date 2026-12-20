@@ -10,10 +10,10 @@ var health = 5
 var can_be_damaged = true
 var is_attacking = false
 var enemies_killed = 0
-
+var is_sheilding = false
 
 func take_damage() -> void:
-	if not can_be_damaged:
+	if not can_be_damaged or is_sheilding:
 		return
 	else:
 		Global.take_damage()
@@ -47,14 +47,21 @@ func _on_frame_change() -> void:
 
 func _physics_process(delta: float) -> void:
 	#Change the animations
-	if (velocity.x<0 or velocity.x>0) and is_on_floor() and not is_attacking:
+	if (velocity.x<0 or velocity.x>0) and is_on_floor() and not is_attacking and not is_sheilding:
 		animated_sprite_2d.play("WalkAnimation")
 	else:
-		if (not (velocity.x<0 or velocity.x>0)) and is_on_floor() and not is_attacking:
+		if (not (velocity.x<0 or velocity.x>0)) and is_on_floor() and not is_attacking and not is_sheilding:
 			animated_sprite_2d.play("IdleAnimation")
-	if Input.is_action_just_pressed("attack") and is_on_floor():
+	if Input.is_action_just_pressed("attack") and is_on_floor() and not is_sheilding:
 			attack()
-			
+	if Input.is_action_just_pressed("sheild"):
+		if not is_sheilding and not is_attacking:
+			if is_on_floor():
+				is_sheilding = true
+				animated_sprite_2d.play("Sheild")
+		else:
+			is_sheilding = false
+			animated_sprite_2d.play("IdleAnimation")
 	
 	# Add the gravity.
 	if not is_on_floor():
@@ -67,10 +74,10 @@ func _physics_process(delta: float) -> void:
 			
 
 	# Handle jump.
-	if can_move:
+	if can_move and not is_sheilding:
 		if Input.is_action_just_pressed("jump") and is_on_floor() and not is_attacking:
 			velocity.y = JUMP_VELOCITY
-
+		
 		var direction := Input.get_axis("left", "right")
 		if direction:
 			velocity.x = direction * SPEED
