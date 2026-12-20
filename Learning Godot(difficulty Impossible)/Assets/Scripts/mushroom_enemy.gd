@@ -4,6 +4,7 @@ extends CharacterBody2D
 const SPEED = 300.0
 var direction = 1
 var health = 3
+var is_ded = false
 
 func take_damage() -> void:
 	health -= 1
@@ -12,26 +13,31 @@ func take_damage() -> void:
 		die()
 
 func die() -> void:
+	is_ded = true
+	animated_sprite_2d.play("Die")
+	await animated_sprite_2d.animation_finished
 	queue_free()
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	
-	if direction:
-		velocity.x = direction * SPEED 
+	if not is_ded:
+		if direction:
+			velocity.x = direction * SPEED 
+		else:
+			velocity.x = move_toward(velocity.x, 0, SPEED)
+		if direction == 1:
+			animated_sprite_2d.flip_h = true
+		else:
+			animated_sprite_2d.flip_h = false
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-	if direction == 1:
-		animated_sprite_2d.flip_h = true
-	else:
-		animated_sprite_2d.flip_h = false
 	
 	move_and_slide()
 	if is_on_wall():
 		direction *= -1
 	for i in get_slide_collision_count():
 		var collider = get_slide_collision(i).get_collider()
-		if collider.name == "Player":
+		if collider.name == "Player" and not is_ded:
 			collider.take_damage()

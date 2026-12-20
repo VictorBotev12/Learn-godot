@@ -2,6 +2,67 @@
 
 [ext_resource type="Script" uid="uid://cnivj444q1aqs" path="res://Assets/Scripts/mushroom_enemy.gd" id="1_tu7ih"]
 [ext_resource type="Texture2D" uid="uid://dh8rfdedemwtg" path="res://Assets/Sprites/EnemySprites/Mushroom with VFX/Mushroom-Run.png" id="1_tv7xb"]
+[ext_resource type="Texture2D" uid="uid://drw5fbldfpk2c" path="res://Assets/Sprites/EnemySprites/Mushroom with VFX/Mushroom-Die.png" id="2_vcwji"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wo1ad"]
+atlas = ExtResource("2_vcwji")
+region = Rect2(0, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r41xy"]
+atlas = ExtResource("2_vcwji")
+region = Rect2(80, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfmcy"]
+atlas = ExtResource("2_vcwji")
+region = Rect2(160, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxybj"]
+atlas = ExtResource("2_vcwji")
+region = Rect2(240, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbwdo"]
+atlas = ExtResource("2_vcwji")
+region = Rect2(320, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t88pe"]
+atlas = ExtResource("2_vcwji")
+region = Rect2(400, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aeqyt"]
+atlas = ExtResource("2_vcwji")
+region = Rect2(480, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s741c"]
+atlas = ExtResource("2_vcwji")
+region = Rect2(560, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlkr2"]
+atlas = ExtResource("2_vcwji")
+region = Rect2(640, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v34fg"]
+atlas = ExtResource("2_vcwji")
+region = Rect2(720, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aemko"]
+atlas = ExtResource("2_vcwji")
+region = Rect2(800, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5v8i"]
+atlas = ExtResource("2_vcwji")
+region = Rect2(880, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_at3od"]
+atlas = ExtResource("2_vcwji")
+region = Rect2(960, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0i15"]
+atlas = ExtResource("2_vcwji")
+region = Rect2(1040, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8f5ip"]
+atlas = ExtResource("2_vcwji")
+region = Rect2(1120, 0, 80, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tu7ih"]
 atlas = ExtResource("1_tv7xb")
@@ -37,6 +98,56 @@ region = Rect2(560, 0, 80, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_abncv"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wo1ad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r41xy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hfmcy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxybj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbwdo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t88pe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aeqyt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s741c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlkr2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v34fg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aemko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5v8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_at3od")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0i15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8f5ip")
+}],
+"loop": 0,
+"name": &"Die",
+"speed": 10.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tu7ih")
@@ -77,8 +188,10 @@ script = ExtResource("1_tu7ih")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1738474979]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_abncv")
-animation = &"Run"
+animation = &"Die"
 autoplay = "Run"
+frame = 14
+frame_progress = 1.0
 
 [node name="Hurtbox" type="CollisionShape2D" parent="." unique_id=2033896135]
 position = Vector2(-0.8333334, 14.333334)

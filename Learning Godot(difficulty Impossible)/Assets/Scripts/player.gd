@@ -26,6 +26,8 @@ func take_damage() -> void:
 
 func die() -> void:
 	can_move = false
+	animated_sprite_2d.play("Die")
+	await animated_sprite_2d.animation_finished
 	queue_free()
 
 func attack() -> void:
@@ -47,12 +49,12 @@ func _on_frame_change() -> void:
 
 func _physics_process(delta: float) -> void:
 	#Change the animations
-	if (velocity.x<0 or velocity.x>0) and is_on_floor() and not is_attacking and not is_sheilding:
+	if (velocity.x<0 or velocity.x>0) and is_on_floor() and not is_attacking and not is_sheilding and can_move:
 		animated_sprite_2d.play("WalkAnimation")
 	else:
-		if (not (velocity.x<0 or velocity.x>0)) and is_on_floor() and not is_attacking and not is_sheilding:
+		if (not (velocity.x<0 or velocity.x>0)) and is_on_floor() and not is_attacking and not is_sheilding and can_move:
 			animated_sprite_2d.play("IdleAnimation")
-	if Input.is_action_just_pressed("attack") and is_on_floor() and not is_sheilding:
+	if Input.is_action_just_pressed("attack") and is_on_floor() and not is_sheilding and can_move:
 			attack()
 	if Input.is_action_just_pressed("sheild"):
 		if not is_sheilding and not is_attacking:
