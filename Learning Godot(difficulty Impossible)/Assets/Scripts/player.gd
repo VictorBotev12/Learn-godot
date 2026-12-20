@@ -3,8 +3,6 @@ class_name Player
 @onready var attacking_hitbox_area: Area2D = $AnimatedSprite2D/HitboxAttacking
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var attacking_hitbox: CollisionShape2D = $AnimatedSprite2D/HitboxAttacking/Hitbox 
-signal healthChanged
-
 const SPEED = 500.0
 const JUMP_VELOCITY = -1000
 var can_move = true
@@ -18,16 +16,17 @@ func take_damage() -> void:
 	if not can_be_damaged:
 		return
 	else:
+		Global.take_damage()
 		health -= 1
 		can_be_damaged = false
-		healthChanged.emit()
 		if health <= 0:
 			die()
-		await get_tree().create_timer(2).timeout
+		await get_tree().create_timer(1).timeout
 		can_be_damaged = true
 
 func die() -> void:
 	can_move = false
+	queue_free()
 
 func attack() -> void:
 	is_attacking = true
