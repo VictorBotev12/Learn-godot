@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cpto6jo2r6l0w"]
+
+[ext_resource type="PackedScene" uid="uid://d0y82gvug0ia3" path="res://Assets/Scenes/Rooms/room_1.tscn" id="1_l26l0"]
+[ext_resource type="Script" uid="uid://cmb4f7nd6mrr7" path="res://Assets/Scripts/main.gd" id="1_qplxx"]
+[ext_resource type="Script" uid="uid://cuoxqaxe55xwy" path="res://Assets/Scripts/health_bar.gd" id="3_elf4b"]
+[ext_resource type="Script" uid="uid://dpfss3gomshk6" path="res://Assets/Scenes/kill_count.gd" id="4_guoxd"]
+
+[node name="Main" type="Node2D" unique_id=1431019944]
+script = ExtResource("1_qplxx")
+
+[node name="LevelRoot" parent="." unique_id=1304907051 instance=ExtResource("1_l26l0")]
+position = Vector2(-125, 267)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1285270896]
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer" unique_id=2113496431]
+offset_right = 425.0
+offset_bottom = 78.0
+step = 1.0
+value = 100.0
+script = ExtResource("3_elf4b")
+
+[node name="KillCount" type="Label" parent="CanvasLayer" unique_id=1438302942]
+offset_left = 984.0
+offset_top = 4.0
+offset_right = 1275.0
+offset_bottom = 60.0
+text = "Kills : 0"
+horizontal_alignment = 1
+resize_font_to_fit = true
+script = ExtResource("4_guoxd")
+
+[editable path="LevelRoot"]

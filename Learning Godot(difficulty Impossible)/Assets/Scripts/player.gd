@@ -7,12 +7,26 @@ class_name Player
 
 const SPEED = 500.0
 const JUMP_VELOCITY = -1000
+const AIR_DASH_VELOCITY = 500
 var can_move = true
 var health = 5
 var can_be_damaged = true
 var is_attacking = false
 var enemies_killed = 0
 var is_sheilding = false
+var has_dashed = false
+var can_act = true
+
+
+func air_dash(facing_direction: int) -> void:
+	if not has_dashed:
+		can_act = false
+		has_dashed = true
+		velocity.x += AIR_DASH_VELOCITY * facing_direction * 2
+		velocity.y = AIR_DASH_VELOCITY * -2
+		await get_tree().create_timer(.2).timeout
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		can_act = true
 
 func take_damage() -> void:
 	if not can_be_damaged or is_sheilding:
@@ -77,23 +91,28 @@ func _physics_process(delta: float) -> void:
 			if not is_on_floor():
 				animated_sprite_2d.play("MidJump")
 			
-
+	if is_on_floor():
+		has_dashed = false
+	
 	# Handle jump.
 	if can_move and not is_sheilding:
 		if Input.is_action_just_pressed("jump") and is_on_floor() and not is_attacking:
 			velocity.y = JUMP_VELOCITY
 		
 		var direction := Input.get_axis("left", "right")
-		if direction:
+		if direction and can_act:
 			velocity.x = direction * SPEED
 		else:
-			velocity.x = move_toward(velocity.x, 0, SPEED)
+			if not has_dashed and can_act:
+				velocity.x = move_toward(velocity.x, 0, SPEED)
 		if direction == 1:
 			animated_sprite_2d.flip_h = false
 			attacking_hitbox_area.scale.x = 1
 		elif direction == -1: 
 			animated_sprite_2d.flip_h = true
 			attacking_hitbox_area.scale.x = -1
+		if not is_on_floor() and Input.is_action_just_pressed("airdash"):
+			air_dash(direction)
 		move_and_slide()
 
 
