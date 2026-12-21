@@ -113,6 +113,8 @@ func _physics_process(delta: float) -> void:
 			attacking_hitbox_area.scale.x = -1
 		if not is_on_floor() and Input.is_action_just_pressed("airdash"):
 			air_dash(direction)
+		if Input.is_action_just_pressed("talk"):
+			Global.player_talk()
 		move_and_slide()
 
 

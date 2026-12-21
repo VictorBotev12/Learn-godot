@@ -3,6 +3,7 @@ extends Node
 signal kills_changed(how_many: int)
 signal player_damaged(remaining_health: int)
 signal died_signal()
+signal player_talked()
 
 var kills = 0
 var player_health = 5
@@ -17,3 +18,6 @@ func take_damage() -> void:
 	
 func player_died() -> void:
 	died_signal.emit()
+
+func player_talk() -> void:
+	player_talked.emit()
