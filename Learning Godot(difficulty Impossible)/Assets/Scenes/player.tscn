@@ -3,6 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://2neesjewjg1t" path="res://Assets/Sprites/PlayerSprites/char_green_1.png" id="1_7dd06"]
 [ext_resource type="Script" uid="uid://bty2n45vpy4fx" path="res://Assets/Scripts/player.gd" id="1_38rej"]
 [ext_resource type="Texture2D" uid="uid://dhvtgvhv1uigp" path="res://Assets/Sprites/PlayerSprites/char_green_2.png" id="2_38rej"]
+[ext_resource type="Shader" uid="uid://c8h05yem4fklm" path="res://Assets/Shaders/damge.gdshader" id="2_t1xgp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_laeim"]
+shader = ExtResource("2_t1xgp")
+shader_parameter/hit_color = Color(1, 1, 1, 1)
+shader_parameter/range = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_38rej"]
 atlas = ExtResource("1_7dd06")
@@ -431,6 +437,7 @@ script = ExtResource("1_38rej")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1496704940]
 texture_filter = 1
+material = SubResource("ShaderMaterial_laeim")
 position = Vector2(0.6666667, -2)
 sprite_frames = SubResource("SpriteFrames_mdvb1")
 animation = &"Die"

@@ -6,7 +6,15 @@ var direction = 1
 var health = 3
 var is_ded = false
 
+func hit_flash() -> void:
+	var mat = animated_sprite_2d.material
+	if mat:
+		mat.set_shader_parameter("range", 1)
+		var tween := create_tween()
+		tween.tween_property(mat, "shader_parameter/range", 0.0, 0.15)
+
 func take_damage() -> void:
+	hit_flash() 
 	health -= 1
 	if health <= 0:
 		Global.kill_happened()

@@ -17,6 +17,12 @@ var is_sheilding = false
 var has_dashed = false
 var can_act = true
 
+func hit_flash() -> void:
+	var mat = animated_sprite_2d.material
+	if mat:
+		mat.set_shader_parameter("range", 1)
+		var tween := create_tween()
+		tween.tween_property(mat, "shader_parameter/range", 0.0, 0.15)
 
 func air_dash(facing_direction: int) -> void:
 	if not has_dashed:
@@ -32,6 +38,7 @@ func take_damage() -> void:
 	if not can_be_damaged or is_sheilding:
 		return
 	else:
+		hit_flash()
 		Global.take_damage()
 		health -= 1
 		can_be_damaged = false

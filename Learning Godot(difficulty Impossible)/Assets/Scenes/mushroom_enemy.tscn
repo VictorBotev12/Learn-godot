@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://b7aq8ifrwbm38"]
 
+[ext_resource type="Shader" uid="uid://c8h05yem4fklm" path="res://Assets/Shaders/damge.gdshader" id="1_rxiuh"]
 [ext_resource type="Script" uid="uid://cnivj444q1aqs" path="res://Assets/Scripts/mushroom_enemy.gd" id="1_tu7ih"]
 [ext_resource type="Texture2D" uid="uid://dh8rfdedemwtg" path="res://Assets/Sprites/EnemySprites/Mushroom with VFX/Mushroom-Run.png" id="1_tv7xb"]
 [ext_resource type="Texture2D" uid="uid://drw5fbldfpk2c" path="res://Assets/Sprites/EnemySprites/Mushroom with VFX/Mushroom-Die.png" id="2_vcwji"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rxiuh"]
+shader = ExtResource("1_rxiuh")
+shader_parameter/hit_color = Color(1, 1, 1, 1)
+shader_parameter/range = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wo1ad"]
 atlas = ExtResource("2_vcwji")
@@ -187,6 +193,7 @@ script = ExtResource("1_tu7ih")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1738474979]
 texture_filter = 1
+material = SubResource("ShaderMaterial_rxiuh")
 sprite_frames = SubResource("SpriteFrames_abncv")
 animation = &"Die"
 autoplay = "Run"
