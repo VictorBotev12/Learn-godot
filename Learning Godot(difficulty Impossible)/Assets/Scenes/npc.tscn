@@ -54,7 +54,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8n6a7"]
-size = Vector2(73, 93)
+size = Vector2(73, 104)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_peea3"]
 bg_color = Color(0.12172167, 0.1452715, 0.20807096, 1)
@@ -68,12 +68,12 @@ scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_cxywp")
 animation = &"Idle"
 autoplay = "Idle"
-frame_progress = 0.9983304
+frame_progress = 0.70626014
 
 [node name="Area2D" type="Area2D" parent="." unique_id=972289924]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=744138127]
-position = Vector2(-1.5, 20.5)
+position = Vector2(-1.5, 26)
 shape = SubResource("RectangleShape2D_8n6a7")
 disabled = true
 
@@ -86,3 +86,5 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_peea3")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

@@ -444,7 +444,7 @@ frame_progress = 1.0
 position = Vector2(15.833333, 10.75)
 shape = SubResource("RectangleShape2D_tk7rj")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1276209719]
+[node name="Player_hitbox" type="CollisionShape2D" parent="." unique_id=1276209719]
 position = Vector2(-1, 11)
 shape = SubResource("CapsuleShape2D_elf4b")
 
