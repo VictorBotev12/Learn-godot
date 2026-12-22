@@ -43,9 +43,7 @@ func take_damage() -> void:
 		Global.take_damage()
 		health -= 1
 		can_be_damaged = false
-		if health <= 0:
-			die()
-		await get_tree().create_timer(1).timeout
+		await get_tree().create_timer(0.8).timeout
 		can_be_damaged = true
 
 func die() -> void:
@@ -65,7 +63,7 @@ func _on_frame_change() -> void:
 	if attacking_hitbox == null:
 		return
 	if is_attacking:
-		if animated_sprite_2d.frame == 2 or animated_sprite_2d.frame == 3 or animated_sprite_2d.frame == 4:
+		if animated_sprite_2d.frame == 3 or animated_sprite_2d.frame == 4:
 			attacking_hitbox.set_deferred("disabled", false)
 		else:
 			attacking_hitbox.set_deferred("disabled", true)
@@ -123,6 +121,8 @@ func _physics_process(delta: float) -> void:
 			air_dash(direction)
 		if Input.is_action_just_pressed("talk"):
 			Global.player_talk()
+		if health <= 0:
+			die()
 		move_and_slide()
 
 

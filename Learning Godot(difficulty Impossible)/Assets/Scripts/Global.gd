@@ -10,7 +10,7 @@ var player_health = 5
 
 func hitstun() -> void:
 	Engine.time_scale = 0.07
-	await get_tree().create_timer(0.01).timeout
+	await get_tree().create_timer(0.015).timeout
 	Engine.time_scale = 1
 
 func kill_happened() -> void:
