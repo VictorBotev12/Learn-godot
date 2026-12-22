@@ -1906,6 +1906,6 @@ position = Vector2(50, 86)
 shape = SubResource("RectangleShape2D_gvg18")
 
 [node name="Warrior" parent="." unique_id=405433638 instance=ExtResource("8_cxtty")]
-position = Vector2(-128, 742)
+position = Vector2(-273, 742)
 
 [connection signal="body_entered" from="Exit" to="Player" method="_on_exit_body_entered"]

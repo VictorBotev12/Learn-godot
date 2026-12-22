@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bih8qcdpym2lm" path="res://Assets/Scripts/warrior.gd" id="1_idju3"]
 [ext_resource type="Texture2D" uid="uid://qhtyeirf1pwh" path="res://Assets/Sprites/EnemySprites/Warrior/NightBorne.png" id="1_vnmbk"]
+[ext_resource type="Shader" uid="uid://c8h05yem4fklm" path="res://Assets/Shaders/damge.gdshader" id="2_0t8ip"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cxtty"]
+shader = ExtResource("2_0t8ip")
+shader_parameter/hit_color = Color(1, 1, 1, 1)
+shader_parameter/range = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ulfnk"]
 atlas = ExtResource("1_vnmbk")
@@ -316,7 +322,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_r0bda")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Death",
 "speed": 10.0
 }, {
@@ -377,19 +383,19 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_idju3"]
+size = Vector2(51, 91)
 
 [node name="Warrior" type="CharacterBody2D" unique_id=405433638]
 script = ExtResource("1_idju3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=806035772]
 texture_filter = 1
+material = SubResource("ShaderMaterial_cxtty")
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_4yi68")
-animation = &"Run"
+animation = &"Death"
 autoplay = "Idle"
-frame_progress = 0.72905463
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1490362606]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1683195637]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1683195637]
+position = Vector2(7, 42)
 shape = SubResource("RectangleShape2D_idju3")
