@@ -14,6 +14,7 @@ func hit_flash() -> void:
 		tween.tween_property(mat, "shader_parameter/range", 0.0, 0.15)
 
 func take_damage() -> void:
+	Global.hitstun()
 	hit_flash() 
 	health -= 1
 	if health <= 0:

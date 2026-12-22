@@ -39,6 +39,7 @@ func take_damage() -> void:
 		return
 	else:
 		hit_flash()
+		Global.hitstun()
 		Global.take_damage()
 		health -= 1
 		can_be_damaged = false
