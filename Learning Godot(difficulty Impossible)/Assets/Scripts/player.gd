@@ -9,7 +9,7 @@ const SPEED = 500.0
 const JUMP_VELOCITY = -1000
 const AIR_DASH_VELOCITY = 500
 var can_move = true
-var health = 5
+var health = 10
 var can_be_damaged = true
 var is_attacking = false
 var enemies_killed = 0
@@ -34,14 +34,14 @@ func air_dash(facing_direction: int) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		can_act = true
 
-func take_damage() -> void:
+func take_damage(amount := 1) -> void:
 	if not can_be_damaged or is_sheilding:
 		return
 	else:
 		hit_flash()
 		Global.hitstun()
-		Global.take_damage()
-		health -= 1
+		Global.take_damage(amount)
+		health -= amount
 		can_be_damaged = false
 		await get_tree().create_timer(0.8).timeout
 		can_be_damaged = true

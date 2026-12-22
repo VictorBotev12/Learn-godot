@@ -1,6 +1,8 @@
 extends CharacterBody2D
 @onready var player: Player = $"../Player"
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var attack_hitbox: CollisionShape2D = $Area2D/CollisionShape2D
+@onready var attack_area: Area2D = $Area2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
@@ -38,6 +40,13 @@ func attack() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not is_ded:
+		if is_attacking:
+			if animated_sprite_2d.frame == 9 or animated_sprite_2d.frame == 10:
+				attack_hitbox.set_deferred("disabled", false)
+			else:
+				attack_hitbox.set_deferred("disabled", true)
+		else:
+			attack_hitbox.set_deferred("disabled", true)
 		if abs(velocity.x) > 0 and not is_attacking:
 			animated_sprite_2d.play("Run")
 		elif not is_attacking:
@@ -46,10 +55,11 @@ func _physics_process(delta: float) -> void:
 			if(player.position.x - position.x) > 0:
 				compare_player_position = 1
 				animated_sprite_2d.flip_h = false
+				attack_area.scale.x = 1
 			else:
 				compare_player_position = -1
 				animated_sprite_2d.flip_h = true
-			
+				attack_area.scale.x = -1
 			velocity.x = SPEED * compare_player_position
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -62,3 +72,8 @@ func _physics_process(delta: float) -> void:
 		
 
 	move_and_slide()
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		body.take_damage(2)

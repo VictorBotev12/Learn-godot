@@ -6,7 +6,7 @@ signal died_signal()
 signal player_talked()
 
 var kills = 0
-var player_health = 5
+var player_health = 10
 
 func hitstun() -> void:
 	Engine.time_scale = 0.07
@@ -17,8 +17,8 @@ func kill_happened() -> void:
 	kills+=1
 	kills_changed.emit(kills)
 
-func take_damage() -> void:
-	player_health -= 1
+func take_damage(amount := 1) -> void:
+	player_health -= amount
 	player_damaged.emit(player_health)
 	
 func player_died() -> void:
