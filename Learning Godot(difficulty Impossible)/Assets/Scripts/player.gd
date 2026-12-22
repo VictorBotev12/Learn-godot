@@ -9,13 +9,13 @@ const SPEED = 500.0
 const JUMP_VELOCITY = -1000
 const AIR_DASH_VELOCITY = 500
 var can_move = true
-var health = 10
 var can_be_damaged = true
 var is_attacking = false
 var enemies_killed = 0
 var is_sheilding = false
 var has_dashed = false
 var can_act = true
+var is_alive = true
 
 func hit_flash() -> void:
 	var mat = animated_sprite_2d.material
@@ -41,12 +41,12 @@ func take_damage(amount := 1) -> void:
 		hit_flash()
 		Global.hitstun()
 		Global.take_damage(amount)
-		health -= amount
 		can_be_damaged = false
 		await get_tree().create_timer(0.8).timeout
 		can_be_damaged = true
 
-func die() -> void:
+func die() -> void: 
+	is_alive = false
 	can_move = false
 	animated_sprite_2d.play("Die")
 	await animated_sprite_2d.animation_finished
@@ -91,10 +91,10 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-		if velocity.y>0:
+		if velocity.y>0 and not is_attacking:
 			animated_sprite_2d.play("StartJump")
 		else:
-			if not is_on_floor():
+			if not is_on_floor() and not is_attacking:
 				animated_sprite_2d.play("MidJump")
 			
 	if is_on_floor():
@@ -121,7 +121,7 @@ func _physics_process(delta: float) -> void:
 			air_dash(direction)
 		if Input.is_action_just_pressed("talk"):
 			Global.player_talk()
-		if health <= 0:
+		if Global.player_health <= 0:
 			die()
 		move_and_slide()
 

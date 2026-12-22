@@ -5,8 +5,9 @@ signal player_damaged(remaining_health: int)
 signal died_signal()
 signal player_talked()
 
+const PLAYER_MAX_HEALTH = 10
 var kills = 0
-var player_health = 10
+var player_health = PLAYER_MAX_HEALTH
 
 func hitstun() -> void:
 	Engine.time_scale = 0.07

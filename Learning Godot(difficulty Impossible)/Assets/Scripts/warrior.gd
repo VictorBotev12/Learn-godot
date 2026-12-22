@@ -4,13 +4,14 @@ extends CharacterBody2D
 @onready var attack_hitbox: CollisionShape2D = $Area2D/CollisionShape2D
 @onready var attack_area: Area2D = $Area2D
 
-const SPEED = 300.0
+const SPEED = 350.0
 const JUMP_VELOCITY = -400.0
 var direction = 1
 var compare_player_position = 1
 var health = 15
 var is_ded = false
 var is_attacking = false
+var player_is_alive = true
 
 func take_damage() -> void:
 	Global.hitstun()
@@ -39,7 +40,7 @@ func attack() -> void:
 	is_attacking = false
 
 func _physics_process(delta: float) -> void:
-	if not is_ded:
+	if not is_ded and player_is_alive:
 		if is_attacking:
 			if animated_sprite_2d.frame == 9 or animated_sprite_2d.frame == 10:
 				attack_hitbox.set_deferred("disabled", false)
@@ -69,6 +70,8 @@ func _physics_process(delta: float) -> void:
 			velocity += get_gravity() * delta
 		if health <= 0:
 			die()
+		if not player.is_alive:
+			player_is_alive = false
 		
 
 	move_and_slide()
