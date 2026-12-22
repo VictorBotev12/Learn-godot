@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var attack_hitbox: CollisionShape2D = $Area2D/CollisionShape2D
 @onready var attack_area: Area2D = $Area2D
+signal boss_died
 
 const SPEED = 350.0
 const JUMP_VELOCITY = -400.0
@@ -20,6 +21,7 @@ func take_damage() -> void:
 	
 
 func die() -> void:
+	boss_died.emit()
 	is_ded = true
 	Global.kill_happened()
 	animated_sprite_2d.play("Death")

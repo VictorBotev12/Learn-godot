@@ -1905,7 +1905,7 @@ shape = SubResource("RectangleShape2D_gvg18")
 
 [node name="NPC" parent="." unique_id=1807541575 instance=ExtResource("8_d51k2")]
 position = Vector2(535, 538)
-dialogue = Array[String](["Hey! Who said you could come in my room???", "Get the hell out, I'm not gonna talk with a mushroom murderer!!!", "Hello, hello, welcome!", "Feel free to relav here as long as you'd like <3!"])
-killed_enemy_choices = Array[bool]([true, true, false, false])
+dialogue = Array[String](["Hey! Who said you could come in my room???", "Get the hell out, I'm not gonna talk with a mushroom murderer!!!", "Hello, hello, welcome!", "Feel free to relax here as long as you'd like <3! Here, drink some tea!", "You really gonna take that tea like that?? Learn some manners, brat..."])
+killed_enemy_choices = Array[bool]([true, true, false, false, true])
 
 [connection signal="body_entered" from="Exit" to="Player" method="_on_exit_body_entered"]
