@@ -4,9 +4,11 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
+var direction = 1
 var compare_player_position = 1
 var health = 15
 var is_ded = false
+var is_attacking = false
 
 func take_damage() -> void:
 	Global.hitstun()
@@ -28,23 +30,35 @@ func hitflash() -> void:
 		var tween := create_tween()
 		tween.tween_property(mat, "shader_parameter/range", 0.0, 0.15)
 
+func attack() -> void:
+	is_attacking = true
+	animated_sprite_2d.play("Attack")
+	await animated_sprite_2d.animation_finished
+	is_attacking = false
+
 func _physics_process(delta: float) -> void:
 	if not is_ded:
-		if abs(velocity.x) > 0:
+		if abs(velocity.x) > 0 and not is_attacking:
 			animated_sprite_2d.play("Run")
-		else:
+		elif not is_attacking:
 			animated_sprite_2d.play("Idle")
-		if player.is_on_floor() and abs(player.position.x - position.x) > 100:
+		if abs(player.position.x - position.x) > 100:
 			if(player.position.x - position.x) > 0:
 				compare_player_position = 1
+				animated_sprite_2d.flip_h = false
 			else:
 				compare_player_position = -1
+				animated_sprite_2d.flip_h = true
+			
 			velocity.x = SPEED * compare_player_position
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
+		if  player.is_on_floor() and abs(player.position.x - position.x) < 100:
+				attack()
 		if not is_on_floor():
 			velocity += get_gravity() * delta
 		if health <= 0:
 			die()
+		
 
 	move_and_slide()

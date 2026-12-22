@@ -248,7 +248,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_n0mwn")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Attack",
 "speed": 10.0
 }, {
@@ -393,7 +393,7 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_cxtty")
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_4yi68")
-animation = &"Death"
+animation = &"Attack"
 autoplay = "Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1683195637]
