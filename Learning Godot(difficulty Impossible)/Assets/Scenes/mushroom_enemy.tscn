@@ -195,10 +195,10 @@ script = ExtResource("1_tu7ih")
 texture_filter = 1
 material = SubResource("ShaderMaterial_rxiuh")
 sprite_frames = SubResource("SpriteFrames_abncv")
-animation = &"Die"
+animation = &"Run"
 autoplay = "Run"
-frame = 14
-frame_progress = 1.0
+frame = 4
+frame_progress = 0.25401685
 
 [node name="Hurtbox" type="CollisionShape2D" parent="." unique_id=2033896135]
 position = Vector2(-0.8333334, 14.333334)

@@ -1,5 +1,7 @@
 extends Node
 
+const MAX_KILLS = 12
+
 signal kills_changed(how_many: int)
 signal player_health_changed(remaining_health: int)
 signal died_signal()

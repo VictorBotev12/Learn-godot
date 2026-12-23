@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://lnyingo7hgi2"]
+
+[ext_resource type="Script" uid="uid://bniksjegqhord" path="res://Assets/Scripts/quit.gd" id="1_lcnwg"]
+[ext_resource type="Texture2D" uid="uid://3t0pr3wfdq6n" path="res://Assets/Sprites/Random_bs_go/linky.jpg" id="2_57d32"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57d32"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.6542931, 0.92310363, 0.7031678, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="LevelRoot" type="Node2D" unique_id=134474549]
+
+[node name="Label" type="Label" parent="." unique_id=1597037515]
+offset_left = 195.0
+offset_top = 42.0
+offset_right = 1069.0
+offset_bottom = 146.0
+text = "This is the end of the game and..."
+resize_font_to_fit = true
+
+[node name="Label2" type="Label" parent="." unique_id=2055746267]
+offset_left = 45.0
+offset_top = 175.0
+offset_right = 1243.0
+offset_bottom = 341.0
+text = "Wow, you killed everyone?! You must've REALLY enjoyed
+this game... or have some serious murderous intent..."
+resize_font_to_fit = true
+
+[node name="Label3" type="Label" parent="." unique_id=9547553]
+offset_left = 47.0
+offset_top = 354.0
+offset_right = 1245.0
+offset_bottom = 520.0
+text = "In any case, it probably took some effort, so to thank you for
+playing my game, i'll give you a tiny picture of my toopid dog!"
+resize_font_to_fit = true
+
+[node name="Button" type="Button" parent="." unique_id=455804869]
+offset_left = 773.0
+offset_top = 547.0
+offset_right = 1067.0
+offset_bottom = 634.0
+theme_override_colors/font_color = Color(0.0093103545, 0.0093103545, 0.0093103545, 1)
+theme_override_font_sizes/font_size = 37
+theme_override_styles/normal = SubResource("StyleBoxFlat_57d32")
+text = "Exit"
+script = ExtResource("1_lcnwg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=427556129]
+position = Vector2(371, 595)
+scale = Vector2(0.26843753, 0.20824853)
+texture = ExtResource("2_57d32")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
