@@ -520,7 +520,7 @@ texture = ExtResource("1_h628x")
 3:15/0 = 0
 3:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 4:15/0 = 0
-4:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -1.4798775, -8, -3.7432194, 2.6115494, -8, 8)
 6:15/0 = 0
 6:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 8:15/0 = 0
@@ -544,9 +544,9 @@ texture = ExtResource("1_h628x")
 1:16/0 = 0
 1:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:16/0 = 0
-2:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -4.7007866, 0.08705139, 4.5266857, -8, 8)
 3:16/0 = 0
-3:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 5.3101482, -3.8302708, -8, -3.1338577)
 12:16/0 = 0
 12:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 14:16/0 = 0
@@ -1827,7 +1827,7 @@ physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_3qth1")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q6hye"]
-size = Vector2(3574, 1079)
+size = Vector2(3522, 1079)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gvg18"]
 size = Vector2(122, 192)
@@ -1892,7 +1892,7 @@ texture = ExtResource("6_hvuf1")
 script = ExtResource("1_gvg18")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CameraConfiner" unique_id=929039623]
-position = Vector2(804, 387.5)
+position = Vector2(841, 387.5)
 shape = SubResource("RectangleShape2D_q6hye")
 
 [node name="Exit" type="Area2D" parent="." unique_id=131364471]

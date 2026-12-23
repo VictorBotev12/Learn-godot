@@ -16,6 +16,13 @@ var is_sheilding = false
 var has_dashed = false
 var can_act = true
 var is_alive = true
+var was_on_floor = true
+var can_jump = true
+
+func coyote_jump() -> void:
+	can_jump = true
+	await get_tree().create_timer(0.1).timeout
+	can_jump = false
 
 func hit_flash() -> void:
 	var mat = animated_sprite_2d.material
@@ -69,6 +76,12 @@ func _on_frame_change() -> void:
 			attacking_hitbox.set_deferred("disabled", true)
 	else:
 		attacking_hitbox.set_deferred("disabled", true)
+	if is_on_floor():
+		was_on_floor = true
+		can_jump = true
+	if not is_on_floor() and was_on_floor:
+		coyote_jump()
+		was_on_floor = false
 
 func _physics_process(delta: float) -> void:
 	#Change the animations
@@ -102,7 +115,7 @@ func _physics_process(delta: float) -> void:
 	
 	# Handle jump.
 	if can_move and not is_sheilding:
-		if Input.is_action_just_pressed("jump") and is_on_floor() and not is_attacking:
+		if Input.is_action_just_pressed("jump") and can_jump and not is_attacking:
 			velocity.y = JUMP_VELOCITY
 		
 		var direction := Input.get_axis("left", "right")
