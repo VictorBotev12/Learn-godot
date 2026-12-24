@@ -1,18 +1,20 @@
 extends Node
 
-const MAX_KILLS = 12
 
 signal kills_changed(how_many: int)
 signal player_health_changed(remaining_health: int)
 signal died_signal()
 signal player_talked()
 
+const MAX_KILLS = 12
 const PLAYER_MAX_HEALTH = 10
 var kills = 0
 var player_health = PLAYER_MAX_HEALTH
 
 func heal_player(amount := 1) -> void:
 	player_health += amount
+	if player_health > PLAYER_MAX_HEALTH:
+		player_health = PLAYER_MAX_HEALTH
 	player_health_changed.emit(player_health)
 
 func hitstun() -> void:

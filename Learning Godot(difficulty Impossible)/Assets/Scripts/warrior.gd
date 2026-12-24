@@ -5,7 +5,7 @@ extends CharacterBody2D
 @onready var attack_area: Area2D = $Area2D
 signal boss_died
 
-const SPEED = 350.0
+const SPEED = 400.0
 const JUMP_VELOCITY = -400.0
 var direction = 1
 var compare_player_position = 1
