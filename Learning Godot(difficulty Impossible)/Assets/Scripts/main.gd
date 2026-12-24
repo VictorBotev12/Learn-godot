@@ -1,6 +1,6 @@
 extends Node2D
 
-var level:int = 1
+var level:int = 0
 var current_level_root: Node = null
 var no_level_path = "res://Assets/Scenes/Rooms/end_credit.tscn"
 var no_level_brutal_path = "res://Assets/Scenes/Rooms/end_credit_brutal.tscn"
