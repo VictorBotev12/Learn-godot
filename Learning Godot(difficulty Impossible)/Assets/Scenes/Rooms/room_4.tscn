@@ -1906,7 +1906,7 @@ shape = SubResource("RectangleShape2D_gvg18")
 [node name="Enemies" type="Node2D" parent="." unique_id=474002559]
 
 [node name="Mushroom" parent="Enemies" unique_id=557320129 instance=ExtResource("8_ompso")]
-position = Vector2(-429, 406.00003)
+position = Vector2(-417, 488)
 
 [node name="Mushroom2" parent="Enemies" unique_id=1694578192 instance=ExtResource("8_ompso")]
 position = Vector2(-794, 75)

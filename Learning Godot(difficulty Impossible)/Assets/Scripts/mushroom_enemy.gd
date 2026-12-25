@@ -14,17 +14,18 @@ func hit_flash() -> void:
 		tween.tween_property(mat, "shader_parameter/range", 0.0, 0.15)
 
 func take_damage() -> void:
-	Global.hitstun()
-	hit_flash() 
-	health -= 1
-	if health <= 0:
-		Global.kill_happened()
-		die()
+	if not is_ded:
+		Global.hitstun()
+		hit_flash() 
+		health -= 1
+		if health <= 0:
+			die()
 
 func die() -> void:
 	is_ded = true
 	animated_sprite_2d.play("Die")
 	await animated_sprite_2d.animation_finished
+	Global.kill_happened()
 	queue_free()
 
 func _physics_process(delta: float) -> void:
