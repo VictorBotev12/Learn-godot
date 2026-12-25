@@ -18,4 +18,10 @@ Talk to npc - "Enter" while near npc
 Used assets(I have permission to use all of them):
 https://brullov.itch.io/generic-char-asset - I have bought it
 https://creativekind.itch.io/nightborne-warrior - Free
+https://monopixelart.itch.io/forest-monsters-pixel-art - Free
 
+How to play:
+In order to play this game, please check out it's itch.io page - https://victorsmash12.itch.io/learn-godot
+It is web playable, so you won't need to download anything :3
+
+![alt text](<Screenshot 2026-12-25 174905.png>)
