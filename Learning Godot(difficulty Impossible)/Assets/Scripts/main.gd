@@ -63,3 +63,7 @@ func _on_exit_body_entered(body: Node2D) -> void:
 		level+=1
 		body.can_move = false
 		call_deferred("_load_level", (level))
+
+
+func _on_music_player_finished() -> void:
+	music_player.play()

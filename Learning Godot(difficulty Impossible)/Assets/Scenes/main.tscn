@@ -1865,4 +1865,6 @@ volume_db = 5.0
 autoplay = true
 parameters/looping = true
 
+[connection signal="finished" from="MusicPlayer" to="." method="_on_music_player_finished"]
+
 [editable path="LevelRoot"]
