@@ -63,6 +63,7 @@ bg_color = Color(0.12172167, 0.1452715, 0.20807096, 1)
 script = ExtResource("1_peea3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1422873222]
+z_index = -1
 texture_filter = 1
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_cxywp")

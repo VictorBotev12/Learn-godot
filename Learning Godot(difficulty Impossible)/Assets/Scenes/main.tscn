@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cuoxqaxe55xwy" path="res://Assets/Scripts/health_bar.gd" id="3_elf4b"]
 [ext_resource type="Texture2D" uid="uid://ewh3p475uxsr" path="res://Assets/Sprites/BackgroundAndGround/PixelFantasy_Caves_1.0/mainlev_build.png" id="3_rvsrt"]
 [ext_resource type="Script" uid="uid://dpfss3gomshk6" path="res://Assets/Scenes/kill_count.gd" id="4_guoxd"]
+[ext_resource type="AudioStream" uid="uid://d1iqsscei07ma" path="res://Assets/Music/song2.mp3" id="6_nacht"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3qth1"]
 texture = ExtResource("3_rvsrt")
@@ -1828,6 +1829,7 @@ size = Vector2(122, 192)
 
 [node name="Main" type="Node2D" unique_id=1431019944]
 script = ExtResource("1_qplxx")
+level_music = Array[String](["res://Assets/Music/song2.mp3", "res://Assets/Music/song1.mp3", "res://Assets/Music/song1.mp3", "res://Assets/Music/song1.mp3", "res://Assets/Music/song1.mp3", "res://Assets/Music/song2.mp3", "res://Assets/Music/song1.mp3", "aasssdres://Assets/Music/song2.mp3"])
 
 [node name="LevelRoot" parent="." unique_id=1304907051 instance=ExtResource("1_l26l0")]
 position = Vector2(-125, 267)
@@ -1856,5 +1858,11 @@ text = "Kills : 0"
 horizontal_alignment = 1
 resize_font_to_fit = true
 script = ExtResource("4_guoxd")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1104819551]
+stream = ExtResource("6_nacht")
+volume_db = 5.0
+autoplay = true
+parameters/looping = true
 
 [editable path="LevelRoot"]

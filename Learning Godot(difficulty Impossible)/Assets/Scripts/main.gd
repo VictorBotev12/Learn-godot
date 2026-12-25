@@ -1,10 +1,19 @@
 extends Node2D
 
+@onready var music_player: AudioStreamPlayer = $MusicPlayer
+@export_multiline var level_music: Array[String] = []
 var level:int = 0
 var current_level_root: Node = null
 var no_level_path = "res://Assets/Scenes/Rooms/end_credit.tscn"
 var no_level_brutal_path = "res://Assets/Scenes/Rooms/end_credit_brutal.tscn"
 var death_path = "res://Assets/Scenes/Rooms/death_screen.tscn"
+
+func play_song() -> void:
+	if music_player.stream.resource_path == level_music[level]:
+		return
+	var new_song := load(level_music[level]) as AudioStream
+	music_player.stream = new_song
+	music_player.play()
 
 func _ready() -> void:
 	current_level_root = get_node("LevelRoot")
@@ -41,6 +50,7 @@ func _load_level(current_level: int) -> void:
 	add_child(current_level_root)
 	current_level_root.name = "LevelRoot"
 	_setup_level(current_level_root)
+	play_song()
 
 func _setup_level(level_root: Node) -> void:
 	var exit = $LevelRoot.get_node_or_null("Exit")
