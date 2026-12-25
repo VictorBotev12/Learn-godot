@@ -1829,7 +1829,7 @@ size = Vector2(122, 192)
 
 [node name="Main" type="Node2D" unique_id=1431019944]
 script = ExtResource("1_qplxx")
-level_music = Array[String](["res://Assets/Music/song2.mp3", "res://Assets/Music/song1.mp3", "res://Assets/Music/song1.mp3", "res://Assets/Music/song1.mp3", "res://Assets/Music/song1.mp3", "res://Assets/Music/song2.mp3", "res://Assets/Music/song1.mp3", "res://Assets/Music/song2.mp3"])
+level_music = Array[String](["res://Assets/Music/song2.mp3", "res://Assets/Music/song1.mp3", "res://Assets/Music/song1.mp3", "res://Assets/Music/song1.mp3", "res://Assets/Music/song1.mp3", "res://Assets/Music/song2.mp3", "res://Assets/Music/song3.mp3", "res://Assets/Music/song2.mp3"])
 
 [node name="LevelRoot" parent="." unique_id=1304907051 instance=ExtResource("1_l26l0")]
 position = Vector2(-125, 267)
