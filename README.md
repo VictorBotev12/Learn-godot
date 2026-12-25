@@ -33,6 +33,10 @@ https://creativekind.itch.io/nightborne-warrior - Free
 https://monopixelart.itch.io/forest-monsters-pixel-art - Free
 
 
+AI usage:
+AI has not generated any code for the game, i have only used it 2-3 times in order to help me identify an issue i couldn't find myself otherwise. Even it only identified the issue  and everything else I used google search to look through forums to find solutions. 
+
+
 How to play:
 
 In order to play this game, please check out it's itch.io page - https://victorsmash12.itch.io/learn-godot
